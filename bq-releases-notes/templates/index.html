@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse and share the latest Google BigQuery release notes." />
+  <title>BigQuery Release Notes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <h1 class="header__logo">BigQuery Release Notes</h1>
+      <p class="header__sub">Latest updates from Google BigQuery — click a card to select, then tweet it.</p>
+    </header>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <span id="entry-count" class="toolbar__count"></span>
+      <button id="refresh-btn" class="btn btn--primary" type="button">
+        <span class="spinner" id="refresh-spinner"></span>
+        Refresh
+      </button>
+    </div>
+
+    <!-- Card list (populated by JS) -->
+    <section id="card-list" class="card-list">
+      <div class="loading-overlay">
+        <div class="big-spinner"></div>
+        <span style="color:var(--text-muted)">Loading release notes…</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

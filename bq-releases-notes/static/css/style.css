@@ -1,0 +1,328 @@
+/* ── Reset & Base ─────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0c0e14;
+  --surface: #14171f;
+  --surface-hover: #1a1e2a;
+  --border: #23283a;
+  --text: #e2e4ea;
+  --text-muted: #8b90a0;
+  --accent: #4e8cff;
+  --accent-glow: rgba(78, 140, 255, .25);
+  --tweet-bg: #1d9bf0;
+  --tweet-bg-hover: #1a8cd8;
+  --ga-badge: #34d399;
+  --preview-badge: #f59e0b;
+  --radius: 14px;
+  --transition: .25s cubic-bezier(.4,0,.2,1);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Decorative background blobs ─────────────────────── */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: .12;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  width: 600px; height: 600px;
+  background: var(--accent);
+  top: -180px; left: -120px;
+}
+body::after {
+  width: 500px; height: 500px;
+  background: #a855f7;
+  bottom: -100px; right: -80px;
+}
+
+/* ── Layout ──────────────────────────────────────────── */
+.app-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+/* ── Header ──────────────────────────────────────────── */
+.header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.header__logo {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--accent) 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header__sub {
+  color: var(--text-muted);
+  font-size: .95rem;
+  margin-top: 6px;
+}
+
+/* ── Toolbar ─────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.toolbar__count {
+  font-size: .9rem;
+  color: var(--text-muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 10px 22px;
+  transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 0 var(--accent-glow);
+}
+.btn--primary:hover {
+  background: #3d7ae8;
+  box-shadow: 0 0 20px 4px var(--accent-glow);
+  transform: translateY(-1px);
+}
+.btn--primary:active {
+  transform: translateY(0);
+}
+
+/* ── Spinner ─────────────────────────────────────────── */
+.spinner {
+  display: none;
+  width: 18px; height: 18px;
+  border: 2.5px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .65s linear infinite;
+}
+.spinner--active { display: inline-block; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Card list ───────────────────────────────────────── */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── Card ────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  opacity: 0;
+  transition: opacity var(--transition);
+  background: linear-gradient(135deg, rgba(78,140,255,.06), rgba(168,85,247,.06));
+  pointer-events: none;
+}
+.card:hover::before { opacity: 1; }
+.card:hover {
+  border-color: rgba(78,140,255,.35);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,0,0,.25);
+}
+
+.card--selected {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px var(--accent-glow), 0 8px 30px rgba(0,0,0,.3) !important;
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.card__date {
+  font-size: .78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.card__body {
+  font-size: .9rem;
+  color: var(--text);
+  line-height: 1.7;
+}
+.card__body h3 {
+  font-size: .82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin: 14px 0 6px;
+  color: var(--accent);
+}
+.card__body h3:first-child { margin-top: 0; }
+.card__body p { margin-bottom: 8px; }
+.card__body a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition);
+}
+.card__body a:hover { border-bottom-color: var(--accent); }
+.card__body code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: .82em;
+  background: rgba(78,140,255,.1);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+.card__body ul,
+.card__body ol {
+  padding-left: 20px;
+  margin-bottom: 8px;
+}
+.card__body li { margin-bottom: 4px; }
+
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card__link {
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+.card__link:hover { color: var(--accent); }
+
+.btn--tweet {
+  background: var(--tweet-bg);
+  color: #fff;
+  font-size: .82rem;
+  padding: 8px 18px;
+  border-radius: 8px;
+}
+.btn--tweet:hover {
+  background: var(--tweet-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(29,155,240,.3);
+}
+
+.btn--tweet svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* ── Empty / Error states ────────────────────────────── */
+.state-msg {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  font-size: .95rem;
+}
+.state-msg--error { color: #f87171; }
+
+/* ── Page-level loading overlay ──────────────────────── */
+.loading-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 100px 20px;
+}
+
+.loading-overlay .big-spinner {
+  width: 44px; height: 44px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .75s linear infinite;
+}
+
+/* ── Fade-in animation for cards ─────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card { animation: fadeUp .4s ease both; }
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 600px) {
+  .header__logo { font-size: 1.7rem; }
+  .card { padding: 18px 16px; }
+}
